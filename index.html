@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原型入口 · prototype-894</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #f5f6fa;
+      color: #3a424f;
+      font: 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #fff;
+      box-shadow: 0 4px 3px -3px #eee;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: #19233e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #006ad4, #5c62d9);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .brand-note { color: #8a92a5; font-size: 12px; font-weight: 400; }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 24px 32px;
+    }
+    .intro { margin-bottom: 28px; }
+    .intro h1 { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #19233e; }
+    .intro p { margin: 0; color: #8a92a5; font-size: 12px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid #edf2ff;
+      border-radius: 2px;
+      box-shadow: 0 2px 10px rgba(25, 35, 62, .05);
+      padding: 28px 26px 24px;
+      color: inherit;
+      transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(25, 35, 62, .1);
+    }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--tint);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #19233e;
+    }
+    .card p {
+      margin: 0 0 20px;
+      color: #8a92a5;
+      font-size: 12px;
+      min-height: 38px;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #edf2ff;
+      padding-top: 14px;
+    }
+    .path {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 11px;
+      color: #bec6d1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .go {
+      flex-shrink: 0;
+      margin-left: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      color: #bec6d1;
+      font-size: 12px;
+      padding: 16px 24px 28px;
+    }
+    @media (max-width: 640px) {
+      header { padding: 0 16px; }
+      main { padding: 28px 16px 16px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-mark">P</span>新需求原型工作台 <span class="brand-note">prototype-894</span></div>
+    <span class="brand-note">纯静态离线原型 · 点击入口直接访问</span>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>选择要查看的原型</h1>
+      <p>两个入口分别打开 GD 客户端与 ARK 服务端的完整静态原型，包含全部菜单结构、界面样式与 mock 数据。</p>
+    </div>
+    <div class="cards">
+      <a class="card" style="--accent:#006ad4;--tint:#edf2ff" href="prototype-gd/prototype-gd-static.html">
+        <span class="tag">GD · #006AD4</span>
+        <h2>GD 原型</h2>
+        <p>谷仓海外仓客户端（GD）风格原型，对齐真实系统菜单与布局，含卡车询价、运输单等需求页面。</p>
+        <div class="card-foot">
+          <span class="path">prototype-gd/prototype-gd-static.html</span>
+          <span class="go">打开 GD 原型 →</span>
+        </div>
+      </a>
+      <a class="card" style="--accent:#5c62d9;--tint:#eef0ff" href="prototype-ark/prototype-ark-static.html">
+        <span class="tag">ARK · #5C62D9</span>
+        <h2>ARK 原型</h2>
+        <p>FBU 中台服务端（ARK）风格原型，对齐真实系统菜单与布局，含卡车、报价规则、费用映射等需求页面。</p>
+        <div class="card-foot">
+          <span class="path">prototype-ark/prototype-ark-static.html</span>
+          <span class="go">打开 ARK 原型 →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer>GD / ARK 双系统原型 · 单文件纯 HTML，无需服务端</footer>
+</body>
+</html>
